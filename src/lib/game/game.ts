@@ -60,6 +60,9 @@ export const useGame = () => {
       board.value = newBoard;
     },
     getPiece,
+    cancelMove: () => {
+      operation.value = { mode: 'pick-piece' };
+    },
     pickPiece: (pos: BoardPosition) => {
       if (operation.value.mode !== 'pick-piece') {
         return;

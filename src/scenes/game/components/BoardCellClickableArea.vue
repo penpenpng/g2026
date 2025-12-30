@@ -10,7 +10,7 @@ defineEmits<{
 
 <template>
   <div v-if="clickable" :class="$style['clickable-area-anchor']">
-    <div :class="$style['clickable-area']" @click="$emit('click')"></div>
+    <div :class="$style['clickable-area']" @click.stop="$emit('click')"></div>
   </div>
 </template>
 
