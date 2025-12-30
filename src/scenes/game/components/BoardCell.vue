@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useCellState, type BoardPosition } from '@/lib/game';
 
+import BoardCellClickableArea from './BoardCellClickableArea.vue';
 import BoardCellHighlight from './BoardCellHighlight.vue';
 import GamePiece from './GamePiece.vue';
 
@@ -9,12 +10,15 @@ const props = defineProps<{
 }>();
 
 const { piece, highlighted } = useCellState(props.pos);
+
+const log = () => console.log('cell clicked', props.pos);
 </script>
 
 <template>
   <div class="board-cell">
     <BoardCellHighlight v-if="highlighted" />
     <GamePiece v-if="piece" :piece="piece" />
+    <BoardCellClickableArea :clickable="true" @click="log" />
   </div>
 </template>
 
