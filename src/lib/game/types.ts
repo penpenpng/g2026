@@ -17,3 +17,14 @@ export type GamePiece = {
 };
 
 export type BoardPosition = [x: number, y: number];
+
+export type InteractionMode = GameOperationState['mode'];
+
+export type GameOperationState =
+  | {
+      mode: 'pick-piece';
+    }
+  | {
+      mode: 'move-piece';
+      from: BoardPosition;
+    };
