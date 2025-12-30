@@ -1,15 +1,17 @@
 <script setup lang="ts">
+import type { CellPosition } from '@/lib/game';
 import BoardCell from './BoardCell.vue';
+
+const toPosition = (idx: number): CellPosition => {
+  const x = (idx - 1) % 9;
+  const y = Math.floor((idx - 1) / 9);
+  return [x, y];
+};
 </script>
 
 <template>
   <div class="board-grid">
-    <BoardCell
-      v-for="idx in 9 * 9"
-      :key="idx"
-      :x="(idx - 1) % 9"
-      :y="Math.floor((idx - 1) / 9)"
-    />
+    <BoardCell v-for="idx in 9 * 9" :key="idx" :pos="toPosition(idx)" />
   </div>
 </template>
 
