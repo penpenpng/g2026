@@ -8,7 +8,7 @@ import type {
 } from './types';
 
 const operation = ref<GameOperationState>({ mode: 'pick-piece' });
-const board = ref<Record<string, GamePiece>>({});
+const board = ref<Record<string, GamePiece | null>>({});
 
 export const useGame = () => {
   const getPiece = (pos: BoardPosition): GamePiece | null => {
@@ -60,9 +60,6 @@ export const useGame = () => {
       board.value = newBoard;
     },
     getPiece,
-    cancelMove: () => {
-      operation.value = { mode: 'pick-piece' };
-    },
     pickPiece: (pos: BoardPosition) => {
       if (operation.value.mode !== 'pick-piece') {
         return;
@@ -74,8 +71,28 @@ export const useGame = () => {
       }
       operation.value = {
         mode: 'move-piece',
+        from: pos,
         dests: getDestinations(pos),
       };
+    },
+    applyMove: (to: BoardPosition) => {
+      if (operation.value.mode !== 'move-piece') {
+        return;
+      }
+
+      const from = operation.value.from;
+      const piece = getPiece(from);
+      if (!piece) {
+        return;
+      }
+
+      board.value[encode(from)] = null;
+      board.value[encode(to)] = piece;
+
+      operation.value = { mode: 'pick-piece' };
+    },
+    cancelMove: () => {
+      operation.value = { mode: 'pick-piece' };
     },
   };
 };
@@ -115,7 +132,7 @@ const PIECE_KINDS = [
 ] satisfies PieceKind[];
 
 export const useCellState = (pos: BoardPosition) => {
-  const { getPiece, pickPiece } = useGame();
+  const { getPiece, pickPiece, applyMove } = useGame();
 
   const piece = computed<GamePiece | null>(() => {
     return getPiece(pos);
@@ -151,8 +168,14 @@ export const useCellState = (pos: BoardPosition) => {
       if (!clickable.value) {
         return;
       }
-      if (operation.value.mode === 'pick-piece') {
-        pickPiece(pos);
+
+      switch (operation.value.mode) {
+        case 'pick-piece':
+          pickPiece(pos);
+          break;
+        case 'move-piece':
+          applyMove(pos);
+          break;
       }
     },
   };
