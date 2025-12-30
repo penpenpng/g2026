@@ -14,17 +14,15 @@ body,
   padding: 0;
   width: 100%;
   height: 100%;
-}
-#app {
+
   display: flex;
   align-items: center;
   justify-content: center;
-}
-* {
-  user-select: none;
+
+  background-color: moccasin;
 }
 
-#app {
-  background-color: moccasin;
+* {
+  user-select: none;
 }
 </style>
