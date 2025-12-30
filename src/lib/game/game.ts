@@ -89,6 +89,10 @@ export const useGame = () => {
       board.value[encode(from)] = null;
       board.value[encode(to)] = piece;
 
+      if (willPromote(piece, to)) {
+        piece.promoted = true;
+      }
+
       operation.value = { mode: 'pick-piece' };
     },
     cancelMove: () => {
@@ -96,6 +100,10 @@ export const useGame = () => {
     },
   };
 };
+
+function willPromote(piece: GamePiece, [_, y]: BoardPosition): boolean {
+  return y < 3;
+}
 
 function encode([x, y]: BoardPosition): string {
   return `${x},${y}`;
