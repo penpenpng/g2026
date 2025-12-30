@@ -13,7 +13,6 @@ export type PieceKind =
 export type GamePiece = {
   kind: PieceKind;
   promoted: boolean;
-  img: string | null;
 };
 
 export type BoardPosition = [x: number, y: number];

@@ -1,28 +1,41 @@
 import { computed, ref } from 'vue';
 import { getPieceImage } from './assets';
 import type { BoardPosition, GameOperationState, GamePiece } from './types';
+import { useGameBoard } from './use-game-board';
 
 const operation = ref<GameOperationState>({ mode: 'pick-piece' });
 
 export const useGameState = () => {
-  return {};
+  const { initialize } = useGameBoard();
+
+  return {
+    initialize: () => {
+      initialize();
+    },
+  };
 };
 
-export const useCellState = ([x, y]: BoardPosition) => {
+export const useCellState = (pos: BoardPosition) => {
+  const { getPiece } = useGameBoard();
+
   const piece = computed<GamePiece | null>(() => {
-    if (x % 2 === 0) {
+    return getPiece(pos);
+  });
+
+  const img = computed(() => {
+    if (!piece.value) {
       return null;
     }
-
-    const kind = 'house';
-    return { kind, promoted: false, img: getPieceImage(kind) };
+    return getPieceImage(piece.value.kind);
   });
 
   const clickable = computed(() => {
     if (operation.value.mode === 'pick-piece') {
       return piece.value !== null;
     } else if (operation.value.mode === 'move-piece') {
-      return canMoveTo(operation.value.from, [x, y]);
+      return canMoveTo(operation.value.from, pos);
+    } else {
+      return false;
     }
   });
 
@@ -32,6 +45,7 @@ export const useCellState = ([x, y]: BoardPosition) => {
 
   return {
     piece,
+    img,
     clickable,
     highlighted,
   };

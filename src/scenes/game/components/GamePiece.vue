@@ -1,15 +1,18 @@
 <script setup lang="ts">
-import type { GamePiece } from '@/lib/game';
+import { getPieceImage, type GamePiece } from '@/lib/game';
+import { computed } from 'vue';
 
-defineProps<{ piece: GamePiece }>();
+const props = defineProps<{ piece: GamePiece }>();
+
+const src = computed(() => getPieceImage(props.piece.kind));
 </script>
 
 <template>
   <div class="piece-bg">
-    <span v-if="!piece.promoted || !piece.img" class="piece-char">
+    <span v-if="!props.piece.promoted || !src" class="piece-char">
       {{ piece.promoted ? '馬' : '角' }}
     </span>
-    <img v-else class="piece-img" :src="piece.img" />
+    <img v-else class="piece-img" :src />
   </div>
 </template>
 
