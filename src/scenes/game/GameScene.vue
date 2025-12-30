@@ -8,5 +8,11 @@ initialize();
 </script>
 
 <template>
-  <BoardGrid />
+  <BoardGrid :class="$style['board-grid']" />
 </template>
+
+<style module>
+.board-grid {
+  margin: 4px;
+}
+</style>

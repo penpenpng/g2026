@@ -1,8 +1,8 @@
 <template>
-  <div class="highlight"></div>
+  <div :class="$style['highlight']"></div>
 </template>
 
-<style scoped>
+<style module>
 .highlight {
   position: absolute;
   top: 0;

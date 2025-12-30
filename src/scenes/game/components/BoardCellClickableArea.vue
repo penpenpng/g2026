@@ -9,12 +9,12 @@ defineEmits<{
 </script>
 
 <template>
-  <div v-if="clickable" class="clickable-area-anchor">
-    <div class="clickable-area" @click="$emit('click')"></div>
+  <div v-if="clickable" :class="$style['clickable-area-anchor']">
+    <div :class="$style['clickable-area']" @click="$emit('click')"></div>
   </div>
 </template>
 
-<style scoped>
+<style module>
 .clickable-area-anchor {
   position: absolute;
   top: 0;

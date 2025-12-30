@@ -8,18 +8,30 @@ const src = computed(() => getPieceImage(props.piece.kind));
 </script>
 
 <template>
-  <div class="piece-bg">
-    <span v-if="!props.piece.promoted || !src" class="piece-char">
-      {{ piece.promoted ? '馬' : '角' }}
-    </span>
-    <img v-else class="piece-img" :src />
+  <div class="piece-container">
+    <div class="piece-bg">
+      <span v-if="!props.piece.promoted || !src" class="piece-char">
+        {{ piece.promoted ? '馬' : '角' }}
+      </span>
+      <img v-else class="piece-img" :src />
+    </div>
   </div>
 </template>
 
 <style scoped>
-.piece-bg {
+.piece-container {
   width: 100%;
   height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.piece-bg {
+  --size: 85%;
+
+  width: var(--size);
+  height: var(--size);
   background-color: lightgray;
   border-radius: 8%;
 }

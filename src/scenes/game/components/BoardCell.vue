@@ -15,15 +15,16 @@ const log = () => console.log('cell clicked', props.pos);
 </script>
 
 <template>
-  <div class="board-cell">
+  <div :class="$style['board-cell']">
     <BoardCellHighlight v-if="highlighted" />
     <GamePiece v-if="piece" :piece="piece" />
     <BoardCellClickableArea :clickable @click="log" />
   </div>
 </template>
 
-<style scoped>
+<style module>
 .board-cell {
   position: relative;
+  background-color: bisque;
 }
 </style>
