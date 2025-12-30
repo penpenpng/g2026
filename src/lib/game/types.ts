@@ -16,4 +16,4 @@ export type GamePiece = {
   img: string | null;
 };
 
-export type CellPosition = [x: number, y: number];
+export type BoardPosition = [x: number, y: number];
