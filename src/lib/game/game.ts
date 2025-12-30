@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue';
+import { computed, readonly, ref } from 'vue';
 import { getPieceImage } from './assets';
 import type {
   BoardPosition,
@@ -9,6 +9,9 @@ import type {
 
 const operation = ref<GameOperationState>({ mode: 'pick-piece' });
 const board = ref<Record<string, GamePiece | null>>({});
+const interactive = ref(true);
+const promoted = ref<GamePiece | null>(null);
+const pieces = ref(20);
 
 export const useGame = () => {
   const getPiece = (pos: BoardPosition): GamePiece | null => {
@@ -45,19 +48,41 @@ export const useGame = () => {
     return destinations;
   };
 
+  const judge = (a: GamePiece, b: GamePiece) => {
+    interactive.value = false;
+
+    if (a.kind === b.kind) {
+      pieces.value -= 2;
+
+      setTimeout(() => {
+        for (const key of Object.keys(board.value)) {
+          const id = board.value[key]?.id;
+
+          if (id === a.id || id === b.id) {
+            board.value[key] = null;
+          }
+        }
+
+        interactive.value = true;
+      }, 500);
+    } else {
+      setTimeout(() => {
+        a.promoted = false;
+        b.promoted = false;
+
+        interactive.value = true;
+      }, 1000);
+    }
+  };
+
   return {
+    pieces: readonly(pieces),
     initialize: () => {
-      const newBoard: Record<string, GamePiece> = {};
-      const deck = createDeck();
-
-      for (let x = 0; x < 9; x++) {
-        newBoard[encode([x, 6])] = deck.pop()!;
-        newBoard[encode([x, 8])] = deck.pop()!;
-      }
-      newBoard[encode([1, 7])] = deck.pop()!;
-      newBoard[encode([7, 7])] = deck.pop()!;
-
-      board.value = newBoard;
+      board.value = createBoard();
+      interactive.value = true;
+      operation.value = { mode: 'pick-piece' };
+      promoted.value = null;
+      pieces.value = 20;
     },
     getPiece,
     pickPiece: (pos: BoardPosition) => {
@@ -89,8 +114,15 @@ export const useGame = () => {
       board.value[encode(from)] = null;
       board.value[encode(to)] = piece;
 
-      if (willPromote(piece, to)) {
+      if (willPromote(piece, from, to)) {
         piece.promoted = true;
+
+        if (promoted.value) {
+          judge(piece, promoted.value);
+          promoted.value = null;
+        } else {
+          promoted.value = piece;
+        }
       }
 
       operation.value = { mode: 'pick-piece' };
@@ -116,6 +148,10 @@ export const useCellState = (pos: BoardPosition) => {
   });
 
   const clickable = computed(() => {
+    if (!interactive.value) {
+      return false;
+    }
+
     switch (operation.value.mode) {
       case 'pick-piece':
         return piece.value !== null && !piece.value.promoted;
@@ -165,12 +201,30 @@ const PIECE_KINDS = [
   'house',
 ] satisfies PieceKind[];
 
-function willPromote(piece: GamePiece, [_, y]: BoardPosition): boolean {
-  return y < 3;
+function willPromote(
+  piece: GamePiece,
+  [, y1]: BoardPosition,
+  [, y2]: BoardPosition,
+): boolean {
+  return y1 < 3 || y2 < 3;
 }
 
 function encode([x, y]: BoardPosition): string {
   return `${x},${y}`;
+}
+
+function createBoard(): Record<string, GamePiece | null> {
+  const board: Record<string, GamePiece> = {};
+  const deck = createDeck();
+
+  for (let x = 0; x < 9; x++) {
+    board[encode([x, 6])] = deck.pop()!;
+    board[encode([x, 8])] = deck.pop()!;
+  }
+  board[encode([1, 7])] = deck.pop()!;
+  board[encode([7, 7])] = deck.pop()!;
+
+  return board;
 }
 
 function createDeck(): GamePiece[] {

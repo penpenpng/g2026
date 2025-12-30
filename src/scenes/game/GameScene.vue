@@ -2,7 +2,7 @@
 import { useGame } from '@/lib/game';
 import BoardGrid from './components/BoardGrid.vue';
 
-const { initialize, cancelMove } = useGame();
+const { initialize, cancelMove, pieces } = useGame();
 
 initialize();
 </script>
@@ -10,6 +10,7 @@ initialize();
 <template>
   <div :class="$style['scene-container']" @click="cancelMove">
     <BoardGrid :class="$style['board-grid']" />
+    <div>pieces: {{ pieces }}</div>
   </div>
 </template>
 

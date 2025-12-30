@@ -1,5 +1,6 @@
 import imgTsuchinoko from '@/assets/animal_tsuchinoko.png';
 import imgSkyfish from '@/assets/fantasy_skyfish.png';
+import imgTatsu from '@/assets/fish_tatsunootoshigo.png';
 import imgHouse from '@/assets/house_1f.png';
 import imgBigFoot from '@/assets/uma_bigfoot.png';
 import imgChupaca from '@/assets/uma_chupacabra_old.png';
@@ -25,6 +26,8 @@ export const getPieceImage = (kind: string): string | null => {
       return imgSkyfish;
     case 'wasabi':
       return imgWasabi;
+    case 'sea-horse':
+      return imgTatsu;
     default:
       return null;
   }
