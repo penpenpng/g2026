@@ -13,6 +13,7 @@ export type PieceKind =
 export type GamePiece = {
   kind: PieceKind;
   promoted: boolean;
+  img: string | null;
 };
 
 export type CellPosition = [x: number, y: number];
