@@ -1,7 +1,7 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import BoardGrid from './components/BoardGrid.vue';
+</script>
 
 <template>
-  <div>SCENE</div>
+  <BoardGrid />
 </template>
-
-<style scoped></style>
