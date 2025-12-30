@@ -48,28 +48,38 @@ export const useGame = () => {
     return destinations;
   };
 
+  const onSuccess = () => {
+    pieces.value -= 2;
+  };
+
+  const onAfterSuccess = (a: GamePiece, b: GamePiece) => {
+    for (const key of Object.keys(board.value)) {
+      const id = board.value[key]?.id;
+
+      if (id === a.id || id === b.id) {
+        board.value[key] = null;
+      }
+    }
+  };
+
+  const onAfterFailure = (a: GamePiece, b: GamePiece) => {
+    a.promoted = false;
+    b.promoted = false;
+  };
+
   const judge = (a: GamePiece, b: GamePiece) => {
     interactive.value = false;
 
     if (a.kind === b.kind) {
-      pieces.value -= 2;
+      onSuccess();
 
       setTimeout(() => {
-        for (const key of Object.keys(board.value)) {
-          const id = board.value[key]?.id;
-
-          if (id === a.id || id === b.id) {
-            board.value[key] = null;
-          }
-        }
-
+        onAfterSuccess(a, b);
         interactive.value = true;
       }, 500);
     } else {
       setTimeout(() => {
-        a.promoted = false;
-        b.promoted = false;
-
+        onAfterFailure(a, b);
         interactive.value = true;
       }, 1000);
     }
