@@ -12,6 +12,7 @@ export type PieceKind =
 
 export type GamePiece = {
   kind: PieceKind;
+  id: number;
   promoted: boolean;
 };
 

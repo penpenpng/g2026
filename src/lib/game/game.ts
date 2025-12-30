@@ -101,44 +101,6 @@ export const useGame = () => {
   };
 };
 
-function willPromote(piece: GamePiece, [_, y]: BoardPosition): boolean {
-  return y < 3;
-}
-
-function encode([x, y]: BoardPosition): string {
-  return `${x},${y}`;
-}
-
-function createDeck(): GamePiece[] {
-  const deck: GamePiece[] = [];
-
-  for (const kind of PIECE_KINDS) {
-    deck.push({ kind, promoted: false });
-    deck.push({ kind, promoted: false });
-  }
-
-  shuffle(deck);
-
-  return deck;
-}
-
-function shuffle<T>(array: T[]): void {
-  array.sort(() => Math.random() - 0.5);
-}
-
-const PIECE_KINDS = [
-  'horse',
-  'tsuchinoko',
-  'big-foot',
-  'sky-fish',
-  'moth-man',
-  'chupacabra',
-  'jersey-devil',
-  'wasabi',
-  'sea-horse',
-  'house',
-] satisfies PieceKind[];
-
 export const useCellState = (pos: BoardPosition) => {
   const { getPiece, pickPiece, applyMove } = useGame();
 
@@ -154,12 +116,15 @@ export const useCellState = (pos: BoardPosition) => {
   });
 
   const clickable = computed(() => {
-    if (operation.value.mode === 'pick-piece') {
-      return piece.value !== null;
-    } else if (operation.value.mode === 'move-piece') {
-      return operation.value.dests.some((dest) => encode(dest) === encode(pos));
-    } else {
-      return false;
+    switch (operation.value.mode) {
+      case 'pick-piece':
+        return piece.value !== null && !piece.value.promoted;
+      case 'move-piece':
+        return operation.value.dests.some(
+          (dest) => encode(dest) === encode(pos),
+        );
+      default:
+        return false;
     }
   });
 
@@ -179,12 +144,49 @@ export const useCellState = (pos: BoardPosition) => {
 
       switch (operation.value.mode) {
         case 'pick-piece':
-          pickPiece(pos);
-          break;
+          return pickPiece(pos);
         case 'move-piece':
-          applyMove(pos);
-          break;
+          return applyMove(pos);
       }
     },
   };
 };
+
+const PIECE_KINDS = [
+  'horse',
+  'tsuchinoko',
+  'big-foot',
+  'sky-fish',
+  'moth-man',
+  'chupacabra',
+  'jersey-devil',
+  'wasabi',
+  'sea-horse',
+  'house',
+] satisfies PieceKind[];
+
+function willPromote(piece: GamePiece, [_, y]: BoardPosition): boolean {
+  return y < 3;
+}
+
+function encode([x, y]: BoardPosition): string {
+  return `${x},${y}`;
+}
+
+function createDeck(): GamePiece[] {
+  const deck: GamePiece[] = [];
+  let id = 1;
+
+  for (const kind of PIECE_KINDS) {
+    deck.push({ kind, promoted: false, id: id++ });
+    deck.push({ kind, promoted: false, id: id++ });
+  }
+
+  shuffle(deck);
+
+  return deck;
+}
+
+function shuffle<T>(array: T[]): void {
+  array.sort(() => Math.random() - 0.5);
+}

@@ -40,6 +40,7 @@ const src = computed(() => getPieceImage(props.piece.kind));
   width: 100%;
   height: 100%;
   object-fit: contain;
+  aspect-ratio: 1 / 1;
 }
 
 .piece-char {
