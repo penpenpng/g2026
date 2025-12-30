@@ -9,16 +9,14 @@ const props = defineProps<{
   pos: BoardPosition;
 }>();
 
-const { piece, highlighted, clickable } = useCellState(props.pos);
-
-const log = () => console.log('cell clicked', props.pos);
+const { piece, highlighted, clickable, onClick } = useCellState(props.pos);
 </script>
 
 <template>
   <div :class="$style['board-cell']">
     <BoardCellHighlight v-if="highlighted" />
     <GamePiece v-if="piece" :piece="piece" />
-    <BoardCellClickableArea :clickable @click="log" />
+    <BoardCellClickableArea :clickable @click="onClick" />
   </div>
 </template>
 

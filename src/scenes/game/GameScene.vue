@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { useGameState } from '@/lib/game';
+import { useGame } from '@/lib/game';
 import BoardGrid from './components/BoardGrid.vue';
 
-const { initialize } = useGameState();
+const { initialize } = useGame();
 
 initialize();
 </script>

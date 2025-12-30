@@ -1,22 +1,118 @@
 import { computed, ref } from 'vue';
 import { getPieceImage } from './assets';
-import type { BoardPosition, GameOperationState, GamePiece } from './types';
-import { useGameBoard } from './use-game-board';
+import type {
+  BoardPosition,
+  GameOperationState,
+  GamePiece,
+  PieceKind,
+} from './types';
 
 const operation = ref<GameOperationState>({ mode: 'pick-piece' });
+const board = ref<Record<string, GamePiece>>({});
 
-export const useGameState = () => {
-  const { initialize } = useGameBoard();
+export const useGame = () => {
+  const getPiece = (pos: BoardPosition): GamePiece | null => {
+    return board.value[encode(pos)] || null;
+  };
+
+  const getDestinations = (from: BoardPosition) => {
+    const piece = getPiece(from);
+    if (!piece) {
+      return [];
+    }
+
+    const [x, y] = from;
+    const destinations: BoardPosition[] = [];
+
+    for (const [dx, dy] of [
+      [1, 1],
+      [1, -1],
+      [-1, 1],
+      [-1, -1],
+    ]) {
+      for (let d = 1; d < 9; d++) {
+        const to: BoardPosition = [x + dx * d, y + dy * d];
+        const canMove = !getPiece(to);
+
+        if (canMove) {
+          destinations.push(to);
+        } else {
+          break;
+        }
+      }
+    }
+
+    return destinations;
+  };
 
   return {
     initialize: () => {
-      initialize();
+      const newBoard: Record<string, GamePiece> = {};
+      const deck = createDeck();
+
+      for (let x = 0; x < 9; x++) {
+        newBoard[encode([x, 6])] = deck.pop()!;
+        newBoard[encode([x, 8])] = deck.pop()!;
+      }
+      newBoard[encode([1, 7])] = deck.pop()!;
+      newBoard[encode([7, 7])] = deck.pop()!;
+
+      board.value = newBoard;
+    },
+    getPiece,
+    pickPiece: (pos: BoardPosition) => {
+      if (operation.value.mode !== 'pick-piece') {
+        return;
+      }
+
+      const piece = getPiece(pos);
+      if (!piece) {
+        return;
+      }
+      operation.value = {
+        mode: 'move-piece',
+        dests: getDestinations(pos),
+      };
     },
   };
 };
 
+function encode([x, y]: BoardPosition): string {
+  return `${x},${y}`;
+}
+
+function createDeck(): GamePiece[] {
+  const deck: GamePiece[] = [];
+
+  for (const kind of PIECE_KINDS) {
+    deck.push({ kind, promoted: false });
+    deck.push({ kind, promoted: false });
+  }
+
+  shuffle(deck);
+
+  return deck;
+}
+
+function shuffle<T>(array: T[]): void {
+  array.sort(() => Math.random() - 0.5);
+}
+
+const PIECE_KINDS = [
+  'horse',
+  'tsuchinoko',
+  'big-foot',
+  'sky-fish',
+  'moth-man',
+  'chupacabra',
+  'jersey-devil',
+  'wasabi',
+  'sea-horse',
+  'house',
+] satisfies PieceKind[];
+
 export const useCellState = (pos: BoardPosition) => {
-  const { getPiece } = useGameBoard();
+  const { getPiece, pickPiece } = useGame();
 
   const piece = computed<GamePiece | null>(() => {
     return getPiece(pos);
@@ -33,7 +129,7 @@ export const useCellState = (pos: BoardPosition) => {
     if (operation.value.mode === 'pick-piece') {
       return piece.value !== null;
     } else if (operation.value.mode === 'move-piece') {
-      return canMoveTo(operation.value.from, pos);
+      return operation.value.dests.some((dest) => encode(dest) === encode(pos));
     } else {
       return false;
     }
@@ -48,9 +144,13 @@ export const useCellState = (pos: BoardPosition) => {
     img,
     clickable,
     highlighted,
+    onClick: () => {
+      if (!clickable.value) {
+        return;
+      }
+      if (operation.value.mode === 'pick-piece') {
+        pickPiece(pos);
+      }
+    },
   };
 };
-
-function canMoveTo(from: BoardPosition, to: BoardPosition): boolean {
-  return true;
-}

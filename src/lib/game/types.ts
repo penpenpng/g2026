@@ -25,5 +25,5 @@ export type GameOperationState =
     }
   | {
       mode: 'move-piece';
-      from: BoardPosition;
+      dests: BoardPosition[];
     };
