@@ -3,7 +3,7 @@ import { useGame } from '@/lib/game';
 import { getElapsedTimeText } from '@/lib/game/text';
 import BoardGrid from './components/BoardGrid.vue';
 
-const { initialize, cancelMove, pieces, timeElapsed } = useGame();
+const { initialize, cancelMove, timeElapsed } = useGame();
 
 initialize();
 </script>

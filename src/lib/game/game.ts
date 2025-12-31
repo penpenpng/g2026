@@ -269,7 +269,7 @@ const PIECE_KINDS = [
 ] satisfies PieceKind[];
 
 function willPromote(
-  piece: GamePiece,
+  _piece: GamePiece,
   [, y1]: BoardPosition,
   [, y2]: BoardPosition,
 ): boolean {
