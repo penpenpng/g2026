@@ -57,6 +57,7 @@ const getDestinations = (from: BoardPosition) => {
 
 const onSuccess = () => {
   pieces.value -= 2;
+  Audio.play('ok');
 };
 
 const onAfterSuccess = (a: GamePiece, b: GamePiece) => {
@@ -84,6 +85,12 @@ const onGameover = () => {
     ...result,
     timeElapsed: Date.now() - result.startAt,
   };
+
+  Audio.stop('bgm');
+
+  setTimeout(() => {
+    Audio.play('strings');
+  }, 500);
 };
 
 const onTick = () => {
@@ -131,6 +138,10 @@ export const useGame = () => {
 
       tick = setInterval(onTick, FRAME_MILLSEC);
       result = createResult();
+
+      setTimeout(() => {
+        Audio.play('bgm');
+      }, 500);
     },
     getPiece,
     pickPiece: (pos: BoardPosition) => {

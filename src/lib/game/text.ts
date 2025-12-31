@@ -31,7 +31,7 @@ export const getPieceText = (piece: PieceMove['piece']) => {
 
 export const getMoveText = ({ piece, to: [x, y] }: PieceMove) => {
   // FIXME: 成の表示
-  return `${getPieceText(piece)}${9 - x}${y + 1}`;
+  return `${9 - x}${y + 1}${getPieceText(piece)}`;
 };
 
 export const getElapsedTimeText = (timeElapsed: number) => {

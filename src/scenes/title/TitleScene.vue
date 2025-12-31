@@ -39,9 +39,11 @@ const start = () => {
 <style module>
 .scene-container {
   display: flex;
+  height: 100%;
   flex-direction: column;
   gap: 0.5rem;
   align-items: center;
+  justify-content: center;
 }
 
 .title {
