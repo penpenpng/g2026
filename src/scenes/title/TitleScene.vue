@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { GameButton } from '@/lib/components';
-import { Scene } from '@/lib/engine';
+import { Audio, Scene } from '@/lib/engine';
 import GameScene from '../game/GameScene.vue';
+
+const start = () => {
+  Audio.play('move');
+  Scene.go(GameScene);
+};
 </script>
 
 <template>
@@ -15,14 +20,18 @@ import GameScene from '../game/GameScene.vue';
 
     <div :class="$style['table']">
       <div :class="$style['table-header']">画像</div>
-      <div :class="$style['table-value']">いらすとや</div>
+      <div :class="$style['table-value']">
+        <a href="https://www.irasutoya.com/" target="_blank"> いらすとや </a>
+      </div>
 
       <div :class="$style['table-header']">音</div>
-      <div :class="$style['table-value']">TODO</div>
+      <div :class="$style['table-value']">
+        <a href="https://on-jin.com/" target="_blank">On-Jin</a>
+      </div>
     </div>
 
     <div :class="$style['action-buttons']">
-      <GameButton @click="Scene.go(GameScene)">スタート</GameButton>
+      <GameButton @click="start">スタート</GameButton>
     </div>
   </div>
 </template>

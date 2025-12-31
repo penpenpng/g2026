@@ -18,7 +18,7 @@ export namespace Audio {
   const assets: { [K in AudioAssetName]?: AudioAsset } = {};
 
   export interface AudioAssetConfig {
-    src: Promise<typeof import('*.mp3')>;
+    src: string;
     gain: number;
     loop?: boolean;
     skip?: number;
@@ -26,7 +26,7 @@ export namespace Audio {
 
   const loadAudioAsset = (config: AudioAssetConfig): Promise<AudioAsset> => {
     return new Promise(async (resolve) => {
-      const audio = new AudioElement((await config.src).default);
+      const audio = new AudioElement(config.src);
 
       audio.onloadedmetadata = () => {
         resolve({ audio, config });

@@ -1,6 +1,6 @@
 import GameoverScene from '@/scenes/gameover/GameoverScene.vue';
 import { computed, readonly, ref } from 'vue';
-import { Scene } from '../engine';
+import { Audio, Scene } from '../engine';
 import { getPieceImage } from './assets';
 import type {
   BoardPosition,
@@ -166,6 +166,8 @@ export const useGame = () => {
         piece: { ...piece },
         to,
       });
+
+      Audio.play('move');
 
       if (willPromote(piece, from, to)) {
         piece.promoted = true;
