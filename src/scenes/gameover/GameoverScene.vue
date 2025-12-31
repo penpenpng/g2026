@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import GameButton from '@/lib/components/GameButton.vue';
+import { GameButton } from '@/lib/components';
 import { clipboardAvailable, copyText, Scene } from '@/lib/engine';
 import { useGame, type PieceMove } from '@/lib/game';
 import GameScene from '../game/GameScene.vue';
@@ -38,6 +38,7 @@ const getPieceText = (piece: PieceMove['piece']) => {
 };
 
 const getMoveText = ({ piece, to: [x, y] }: PieceMove) => {
+  // FIXME: 成の表示
   return `${getPieceText(piece)}${9 - x}${y + 1}`;
 };
 
@@ -70,7 +71,7 @@ const historyText = (() => {
 
     <span :class="$style['short-result']">{{ shortResultText }}</span>
 
-    <div :class="$style['result-table']">
+    <div :class="$style['table']">
       <div :class="$style['table-header']">手数</div>
       <div :class="$style['table-value']">{{ movesText }}</div>
 
@@ -107,7 +108,7 @@ const historyText = (() => {
   margin-bottom: 1rem;
 }
 
-.result-table {
+.table {
   display: grid;
   grid-template-columns: auto auto;
 

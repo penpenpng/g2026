@@ -1,9 +1,80 @@
 <script setup lang="ts">
-import GameButton from '@/lib/components/GameButton.vue';
+import { GameButton } from '@/lib/components';
 import { Scene } from '@/lib/engine';
 import GameScene from '../game/GameScene.vue';
 </script>
 
 <template>
-  <GameButton @click="Scene.go(GameScene)">スタート</GameButton>
+  <div :class="$style['scene-container']">
+    <h1 :class="$style['title']">馬将棋衰弱</h1>
+
+    <span :class="$style['sub-title']">あそびかた</span>
+    <span :class="$style['body-text']">タイトル通り。</span>
+
+    <span :class="$style['sub-title']">クレジット</span>
+
+    <div :class="$style['table']">
+      <div :class="$style['table-header']">画像</div>
+      <div :class="$style['table-value']">いらすとや</div>
+
+      <div :class="$style['table-header']">音</div>
+      <div :class="$style['table-value']">TODO</div>
+    </div>
+
+    <div :class="$style['action-buttons']">
+      <GameButton @click="Scene.go(GameScene)">スタート</GameButton>
+    </div>
+  </div>
 </template>
+
+<style module>
+.scene-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.sub-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-top: 1.5rem;
+}
+
+.body-text {
+  text-align: center;
+  max-width: 20rem;
+  margin-bottom: 1rem;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.table {
+  display: grid;
+  grid-template-columns: auto auto;
+
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.table-header {
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: right;
+}
+
+.table-value {
+  text-align: left;
+}
+</style>
