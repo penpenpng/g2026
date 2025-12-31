@@ -1,52 +1,15 @@
 <script setup lang="ts">
 import { GameButton } from '@/lib/components';
 import { clipboardAvailable, copyText, Scene } from '@/lib/engine';
-import { useGame, type PieceMove } from '@/lib/game';
+import { useGame } from '@/lib/game';
+import { getElapsedTimeText, getMoveText } from '@/lib/game/text';
 import GameScene from '../game/GameScene.vue';
 import TitleScene from '../title/TitleScene.vue';
 
 const { getResult } = useGame();
 const { history, timeElapsed } = getResult();
 
-const getPieceText = (piece: PieceMove['piece']) => {
-  if (!piece.promoted) {
-    return '角';
-  }
-
-  switch (piece.kind) {
-    case 'house':
-      return '馬';
-    case 'tsuchinoko':
-      return '蛇';
-    case 'big-foot':
-      return '足';
-    case 'chupacabra':
-      return 'チ';
-    case 'jersey-devil':
-      return 'ジ';
-    case 'moth-man':
-      return '蛾';
-    case 'sky-fish':
-      return '魚';
-    case 'wasabi':
-      return '蕪';
-    case 'sea-horse':
-      return '竜';
-    default:
-      return '角';
-  }
-};
-
-const getMoveText = ({ piece, to: [x, y] }: PieceMove) => {
-  // FIXME: 成の表示
-  return `${getPieceText(piece)}${9 - x}${y + 1}`;
-};
-
-const elapsedTimeText = (() => {
-  const seconds = Math.floor(timeElapsed / 1000);
-  const millis = timeElapsed % 1000;
-  return `${seconds}.${millis.toString().padStart(3, '0')}秒`;
-})();
+const elapsedTimeText = getElapsedTimeText(timeElapsed);
 
 const movesText = (() => {
   return `${history.length}手`;

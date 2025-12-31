@@ -16,106 +16,111 @@ const interactive = ref(true);
 const promoted = ref<GamePiece | null>(null);
 const pieces = ref(20);
 const moves = ref<number>(0);
+const timeElapsed = ref<number>(0);
 let tick: ReturnType<typeof setInterval> | null = null;
-const FRAME_MILLSEC = 100;
+const FRAME_MILLSEC = 15;
 let result: GameResult = createResult();
 
+const getPiece = (pos: BoardPosition): GamePiece | null => {
+  return board.value[encode(pos)] || null;
+};
+
+const getDestinations = (from: BoardPosition) => {
+  const piece = getPiece(from);
+  if (!piece) {
+    return [];
+  }
+
+  const [x, y] = from;
+  const destinations: BoardPosition[] = [];
+
+  for (const [dx, dy] of [
+    [1, 1],
+    [1, -1],
+    [-1, 1],
+    [-1, -1],
+  ]) {
+    for (let d = 1; d < 9; d++) {
+      const to: BoardPosition = [x + dx * d, y + dy * d];
+      const canMove = !getPiece(to);
+
+      if (canMove) {
+        destinations.push(to);
+      } else {
+        break;
+      }
+    }
+  }
+
+  return destinations;
+};
+
+const onSuccess = () => {
+  pieces.value -= 2;
+};
+
+const onAfterSuccess = (a: GamePiece, b: GamePiece) => {
+  for (const key of Object.keys(board.value)) {
+    const id = board.value[key]?.id;
+
+    if (id === a.id || id === b.id) {
+      board.value[key] = null;
+    }
+  }
+};
+
+const onAfterFailure = (a: GamePiece, b: GamePiece) => {
+  a.promoted = false;
+  b.promoted = false;
+};
+
+const onGameover = () => {
+  if (tick) {
+    clearInterval(tick);
+    tick = null;
+  }
+
+  result = {
+    ...result,
+    timeElapsed: Date.now() - result.startAt,
+  };
+};
+
+const onTick = () => {
+  timeElapsed.value += FRAME_MILLSEC;
+};
+
+const judge = (a: GamePiece, b: GamePiece) => {
+  interactive.value = false;
+
+  if (a.kind === b.kind) {
+    onSuccess();
+
+    const gameover = pieces.value <= 0;
+
+    if (gameover) {
+      onGameover();
+      Scene.go(GameoverScene);
+      return;
+    }
+
+    setTimeout(() => {
+      onAfterSuccess(a, b);
+      interactive.value = true;
+    }, 500);
+  } else {
+    setTimeout(() => {
+      onAfterFailure(a, b);
+      interactive.value = true;
+    }, 1000);
+  }
+};
+
 export const useGame = () => {
-  const getPiece = (pos: BoardPosition): GamePiece | null => {
-    return board.value[encode(pos)] || null;
-  };
-
-  const getDestinations = (from: BoardPosition) => {
-    const piece = getPiece(from);
-    if (!piece) {
-      return [];
-    }
-
-    const [x, y] = from;
-    const destinations: BoardPosition[] = [];
-
-    for (const [dx, dy] of [
-      [1, 1],
-      [1, -1],
-      [-1, 1],
-      [-1, -1],
-    ]) {
-      for (let d = 1; d < 9; d++) {
-        const to: BoardPosition = [x + dx * d, y + dy * d];
-        const canMove = !getPiece(to);
-
-        if (canMove) {
-          destinations.push(to);
-        } else {
-          break;
-        }
-      }
-    }
-
-    return destinations;
-  };
-
-  const onSuccess = () => {
-    pieces.value -= 2;
-  };
-
-  const onAfterSuccess = (a: GamePiece, b: GamePiece) => {
-    for (const key of Object.keys(board.value)) {
-      const id = board.value[key]?.id;
-
-      if (id === a.id || id === b.id) {
-        board.value[key] = null;
-      }
-    }
-  };
-
-  const onAfterFailure = (a: GamePiece, b: GamePiece) => {
-    a.promoted = false;
-    b.promoted = false;
-  };
-
-  const onGameover = () => {
-    if (tick) {
-      clearInterval(tick);
-      tick = null;
-    }
-
-    result = {
-      ...result,
-      timeElapsed: Date.now() - result.startAt,
-    };
-  };
-
-  const onTick = () => {};
-
-  const judge = (a: GamePiece, b: GamePiece) => {
-    interactive.value = false;
-
-    if (a.kind === b.kind) {
-      onSuccess();
-
-      const gameover = pieces.value <= 0;
-
-      if (gameover) {
-        onGameover();
-        Scene.go(GameoverScene);
-        return;
-      }
-
-      setTimeout(() => {
-        onAfterSuccess(a, b);
-        interactive.value = true;
-      }, 500);
-    } else {
-      setTimeout(() => {
-        onAfterFailure(a, b);
-        interactive.value = true;
-      }, 1000);
-    }
-  };
-
   return {
     pieces: readonly(pieces),
+    moves: readonly(moves),
+    timeElapsed: readonly(timeElapsed),
     initialize: () => {
       moves.value = 0;
       board.value = createBoard();
