@@ -23,6 +23,11 @@ const { piece, highlighted, clickable, onClick } = useCellState(props.pos);
 <style module>
 .board-cell {
   position: relative;
-  background-color: bisque;
+  background: linear-gradient(135deg, #f4e4c1 0%, #e8d4a8 100%);
+  transition: all 0.2s ease;
+}
+
+.board-cell:hover {
+  filter: brightness(1.05);
 }
 </style>

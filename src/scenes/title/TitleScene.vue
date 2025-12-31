@@ -50,18 +50,22 @@ const start = () => {
   font-size: 2rem;
   font-weight: bold;
   margin-bottom: 1rem;
+  color: #5a3a2a;
 }
 
 .sub-title {
   font-size: 1.25rem;
   font-weight: bold;
   margin-top: 1.5rem;
+  color: #5a3a2a;
 }
 
 .body-text {
   text-align: center;
   max-width: 20rem;
   margin-bottom: 1rem;
+  color: #4a5568;
+  line-height: 1.6;
 }
 
 .action-buttons {
@@ -74,18 +78,34 @@ const start = () => {
 .table {
   display: grid;
   grid-template-columns: auto auto;
-
   gap: 0.5rem 1rem;
   margin-bottom: 1rem;
+  padding: 1rem;
+  background: rgba(184, 115, 51, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(184, 115, 51, 0.1);
 }
 
 .table-header {
   font-size: 1rem;
   font-weight: bold;
   text-align: right;
+  color: #5a3a2a;
 }
 
 .table-value {
   text-align: left;
+  color: #4a5568;
+}
+
+.table-value a {
+  color: #b87333;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.table-value a:hover {
+  color: #5a3a2a;
+  text-decoration: underline;
 }
 </style>

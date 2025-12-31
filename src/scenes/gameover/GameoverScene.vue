@@ -67,27 +67,53 @@ const historyText = (() => {
   font-size: 2rem;
   font-weight: bold;
   margin-bottom: 1rem;
+  animation: celebration 1s ease-in-out;
+}
+
+@keyframes celebration {
+  0% {
+    transform: scale(0) rotate(-180deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
 }
 
 .short-result {
   margin-bottom: 1rem;
+  font-size: 1.1rem;
+  color: #4a5568;
+  font-weight: 500;
+  text-align: center;
+  padding: 0 1rem;
 }
 
 .table {
   display: grid;
   grid-template-columns: auto auto;
-
   gap: 0.5rem 1rem;
   margin-bottom: 1rem;
+  padding: 1rem 1.5rem;
+  background: rgba(184, 115, 51, 0.1);
+  border-radius: 12px;
+  border: 2px solid rgba(184, 115, 51, 0.2);
 }
 
 .table-header {
   font-size: 1rem;
   font-weight: bold;
   text-align: right;
+  color: #5a3a2a;
 }
 
 .table-value {
   text-align: left;
+  color: #2d3748;
+  font-weight: 600;
 }
 </style>

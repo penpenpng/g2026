@@ -26,7 +26,7 @@ import { Scene } from './lib/engine';
   aspect-ratio: var(--scene-w-ratio) / var(--scene-h-ratio);
   height: 100%;
 
-  background-color: white;
+  background-color: #ffffff;
   overflow: hidden;
 }
 </style>

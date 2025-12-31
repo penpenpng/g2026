@@ -19,8 +19,9 @@ const toPosition = (idx: number): BoardPosition => {
 
 <style module>
 .board-container {
-  padding: 2px;
-  background-color: darkgray;
+  padding: 8px;
+  background-color: #7a634d;
+  border-radius: 8px;
 }
 
 .board-grid {
@@ -28,7 +29,10 @@ const toPosition = (idx: number): BoardPosition => {
   display: grid;
   grid-template-columns: repeat(9, 1fr);
   grid-template-rows: repeat(9, 1fr);
-  gap: 2px;
+  gap: 1px;
   aspect-ratio: 1 / 1;
+  background-color: #3f372d;
+  padding: 1px;
+  border-radius: 4px;
 }
 </style>

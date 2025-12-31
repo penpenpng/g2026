@@ -16,20 +16,22 @@ defineSlots<{
 button {
   appearance: none;
   border: none;
-  background-color: #4caf50;
+  background-color: #a0632f;
   color: white;
-  padding: 10px 20px;
+  padding: 12px 24px;
   font-size: 16px;
+  font-weight: 600;
   border-radius: 5px;
   cursor: pointer;
   width: 16rem;
+  transition: all 0.3s ease;
 }
 
 button:hover {
-  background-color: #45a049;
+  opacity: 0.85;
 }
 
 button:active {
-  background-color: #3e8e41;
+  opacity: 0.7;
 }
 </style>
