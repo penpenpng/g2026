@@ -83,7 +83,6 @@ export const useGame = () => {
     result = {
       ...result,
       timeElapsed: Date.now() - result.startAt,
-      moves: moves.value,
     };
   };
 
@@ -158,7 +157,10 @@ export const useGame = () => {
       board.value[encode(from)] = null;
       board.value[encode(to)] = piece;
       moves.value += 1;
-      result.history.push({ piece, to });
+      result.history.push({
+        piece: { ...piece },
+        to,
+      });
 
       if (willPromote(piece, from, to)) {
         piece.promoted = true;
@@ -296,7 +298,6 @@ function createResult(): GameResult {
   return {
     startAt: Date.now(),
     timeElapsed: 0,
-    moves: 0,
     history: [],
   };
 }

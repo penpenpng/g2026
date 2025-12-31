@@ -33,7 +33,6 @@ export type GameOperationState =
 export interface GameResult {
   startAt: number;
   timeElapsed: number;
-  moves: number;
   history: PieceMove[];
 }
 

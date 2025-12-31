@@ -1,9 +1,10 @@
 import { createApp } from 'vue';
 import App from './App.vue';
 import { Scene } from './lib/engine';
-import TtitleScene from './scenes/title/TtitleScene.vue';
+import GameoverScene from './scenes/gameover/GameoverScene.vue';
 import './style.css';
 
-Scene.go(TtitleScene);
+// Scene.go(TitleScene);
+Scene.go(GameoverScene);
 
 createApp(App).mount('#app');
