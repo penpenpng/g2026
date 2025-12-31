@@ -1,9 +1,12 @@
+import GameoverScene from '@/scenes/gameover/GameoverScene.vue';
 import { computed, readonly, ref } from 'vue';
+import { Scene } from '../engine';
 import { getPieceImage } from './assets';
 import type {
   BoardPosition,
   GameOperationState,
   GamePiece,
+  GameResult,
   PieceKind,
 } from './types';
 
@@ -12,6 +15,10 @@ const board = ref<Record<string, GamePiece | null>>({});
 const interactive = ref(true);
 const promoted = ref<GamePiece | null>(null);
 const pieces = ref(20);
+const moves = ref<number>(0);
+let tick: ReturnType<typeof setInterval> | null = null;
+const FRAME_MILLSEC = 100;
+let result: GameResult = createResult();
 
 export const useGame = () => {
   const getPiece = (pos: BoardPosition): GamePiece | null => {
@@ -67,11 +74,34 @@ export const useGame = () => {
     b.promoted = false;
   };
 
+  const onGameover = () => {
+    if (tick) {
+      clearInterval(tick);
+      tick = null;
+    }
+
+    result = {
+      ...result,
+      timeElapsed: Date.now() - result.startAt,
+      moves: moves.value,
+    };
+  };
+
+  const onTick = () => {};
+
   const judge = (a: GamePiece, b: GamePiece) => {
     interactive.value = false;
 
     if (a.kind === b.kind) {
       onSuccess();
+
+      const gameover = pieces.value <= 0;
+
+      if (gameover) {
+        onGameover();
+        Scene.go(GameoverScene);
+        return;
+      }
 
       setTimeout(() => {
         onAfterSuccess(a, b);
@@ -88,11 +118,15 @@ export const useGame = () => {
   return {
     pieces: readonly(pieces),
     initialize: () => {
+      moves.value = 0;
       board.value = createBoard();
       interactive.value = true;
       operation.value = { mode: 'pick-piece' };
       promoted.value = null;
       pieces.value = 20;
+
+      tick = setInterval(onTick, FRAME_MILLSEC);
+      result = createResult();
     },
     getPiece,
     pickPiece: (pos: BoardPosition) => {
@@ -123,6 +157,8 @@ export const useGame = () => {
 
       board.value[encode(from)] = null;
       board.value[encode(to)] = piece;
+      moves.value += 1;
+      result.history.push({ piece, to });
 
       if (willPromote(piece, from, to)) {
         piece.promoted = true;
@@ -140,6 +176,7 @@ export const useGame = () => {
     cancelMove: () => {
       operation.value = { mode: 'pick-piece' };
     },
+    getResult: () => result,
   };
 };
 
@@ -253,4 +290,13 @@ function createDeck(): GamePiece[] {
 
 function shuffle<T>(array: T[]): void {
   array.sort(() => Math.random() - 0.5);
+}
+
+function createResult(): GameResult {
+  return {
+    startAt: Date.now(),
+    timeElapsed: 0,
+    moves: 0,
+    history: [],
+  };
 }

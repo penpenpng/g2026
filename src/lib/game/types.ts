@@ -29,3 +29,15 @@ export type GameOperationState =
       from: BoardPosition;
       dests: BoardPosition[];
     };
+
+export interface GameResult {
+  startAt: number;
+  timeElapsed: number;
+  moves: number;
+  history: PieceMove[];
+}
+
+export interface PieceMove {
+  piece: GamePiece;
+  to: BoardPosition;
+}
